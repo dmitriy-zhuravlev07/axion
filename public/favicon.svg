@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- The header mark on a graphite tile, lines thickened so it survives 16 px -->
+  <rect width="32" height="32" rx="7" fill="#0f1318"/>
+  <circle cx="16" cy="16" r="6.4" stroke="#e8ecef" stroke-width="2"/>
+  <ellipse cx="16" cy="16" rx="12.6" ry="4.9" transform="rotate(-24 16 16)" stroke="#e8ecef" stroke-opacity=".42" stroke-width="1.4"/>
+  <circle cx="26.7" cy="11.1" r="2.3" fill="#ddf5e8"/>
+</svg>

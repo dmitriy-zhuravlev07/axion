@@ -1,0 +1,105 @@
+.ticks {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  height: 10px;
+}
+.on,
+.off,
+.band {
+  flex: 1;
+  border-radius: 1px;
+}
+.on {
+  background: rgba(255, 255, 255, 0.72);
+}
+.off {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Charging: a soft light travels along the fill, the next tick breathes in the accent */
+.next {
+  flex: 1;
+  border-radius: 1px;
+  background: rgba(var(--accent-rgb), 0.25);
+  animation: breathe 2.2s ease-in-out infinite;
+}
+.charging .on {
+  animation: run 2.2s linear infinite;
+}
+@keyframes run {
+  0%,
+  100% {
+    background-color: rgba(255, 255, 255, 0.72);
+    box-shadow: none;
+  }
+  8% {
+    background-color: var(--accent);
+    box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.7);
+  }
+  20% {
+    background-color: rgba(255, 255, 255, 0.72);
+    box-shadow: none;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    background-color: rgba(var(--accent-rgb), 0.18);
+    box-shadow: none;
+  }
+  50% {
+    background-color: rgba(var(--accent-rgb), 0.85);
+    box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
+  }
+}
+.band {
+  background: rgba(255, 255, 255, 0.24);
+}
+.bandWarn {
+  flex: 1;
+  border-radius: 1px;
+  background: rgba(240, 163, 94, 0.22);
+}
+.over {
+  flex: 1;
+  border-radius: 1px;
+  background: rgba(240, 163, 94, 0.55);
+}
+
+.range {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.marker {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 18px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--text);
+  box-shadow: 0 0 0 2px #14181d;
+}
+.markerWarn {
+  background: var(--warn);
+}
+.rangeLabels {
+  position: relative;
+  height: 12px;
+  font-size: 10px;
+  color: var(--text-3);
+}
+.rangeLabels span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.rangeLabels .edgeStart {
+  left: 0;
+  transform: none;
+}
+.rangeLabels .edgeEnd {
+  right: 0;
+  transform: none;
+}

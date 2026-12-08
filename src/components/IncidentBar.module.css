@@ -1,0 +1,446 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  --tone: var(--warn-rgb);
+}
+.live {
+  --tone: var(--accent-rgb);
+}
+.done {
+  --tone: 232, 236, 239;
+}
+
+/* Overview: floats at the top of the centre column */
+.float {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: center;
+  align-self: start;
+  max-width: 100%;
+  height: 56px;
+  padding: 0 8px 0 10px;
+  border-radius: 16px;
+}
+:global(.panel).float {
+  background:
+    radial-gradient(70% 220% at 0% 50%, rgba(var(--tone), 0.15), rgba(var(--tone), 0.035) 55%, transparent 80%),
+    var(--surface);
+}
+:global(.panel).float::before {
+  background: linear-gradient(90deg, rgba(var(--tone), 0.5), rgba(var(--tone), 0.12) 35%, rgba(255, 255, 255, 0.07) 70%, rgba(255, 255, 255, 0.1));
+}
+:global(.panel).float.done {
+  background: var(--surface);
+}
+
+/* Telemetry and Control: a tracker under the screen's header, steps running full width below */
+.inline {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 14px;
+  padding: 14px 12px 14px 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 140% at 0% 0%, rgba(var(--tone), 0.13), rgba(var(--tone), 0.03) 60%, transparent 85%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--tone), 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+/* A hairline of the tone along the top edge: the incident's colour at a glance */
+.inline::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(var(--tone), 0.7), rgba(var(--tone), 0.15) 40%, transparent 80%);
+}
+.inline.done {
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgba(var(--tone), 0.02) 40%, rgba(var(--tone), 0.3) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--tone), 0.4),
+    0 0 18px -4px rgba(var(--tone), 0.5);
+  color: rgb(var(--tone));
+}
+.done .icon {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.float .text {
+  max-width: 440px;
+}
+.title {
+  font-size: 13px;
+  font-weight: 500;
+}
+.inline .title {
+  font-size: 14px;
+}
+.body {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The live reading, so the value being fixed is the first thing read */
+.reading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 0 4px 0 18px;
+  border-left: 1px solid var(--line);
+}
+.readingValue {
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s var(--ease);
+}
+.readingValue small {
+  margin-left: 3px;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.reading[data-out='true'] .readingValue {
+  color: var(--warn);
+}
+.readingCap {
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* Steps, compact: dots only, on the floating bar */
+.steps {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: flex;
+  align-items: center;
+}
+.seg {
+  position: relative;
+  width: 10px;
+  height: 1.5px;
+  margin: 0 3px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.segFill {
+  position: absolute;
+  inset: 0;
+  background: rgba(232, 236, 239, 0.55);
+  transform-origin: left;
+  transition: transform 0.3s linear;
+}
+.seg[data-leg='current'] .segFill {
+  background: rgb(var(--tone));
+  box-shadow: 0 0 6px rgba(var(--tone), 0.8);
+}
+.dot {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22);
+}
+.step[data-state='done'] .dot {
+  background: rgba(232, 236, 239, 0.75);
+  box-shadow: none;
+}
+.step[data-state='current'] .dot {
+  background: rgb(var(--tone));
+  box-shadow: 0 0 10px rgba(var(--tone), 0.8);
+}
+/* The current step breathes, so it reads as under way */
+.step[data-state='current'] .dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--tone), 0.6);
+  animation: ping 1.8s var(--ease) infinite;
+}
+@keyframes ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Steps, labelled: a full-width track in the screens, each leg filling as its phase runs */
+.stepsLabelled {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  padding: 12px 6px 0 2px;
+  border-top: 1px solid var(--line);
+}
+.stepsLabelled .step:not(:first-child) {
+  flex: 1;
+}
+.stepsLabelled .seg {
+  flex: 1;
+  width: auto;
+  height: 1px;
+  margin: 0 14px;
+  /* planned legs are dashed: not travelled yet */
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.18) 50%, transparent 50%) 0 0 / 6px 1px repeat-x;
+}
+.stepsLabelled .seg[data-leg='done'] {
+  background: rgba(232, 236, 239, 0.32);
+}
+.stepsLabelled .seg[data-leg='current'] {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.stepsLabelled .dot {
+  width: 16px;
+  height: 16px;
+  color: #0c0e11;
+}
+.stepsLabelled .step[data-state='done'] .dot {
+  background: rgba(232, 236, 239, 0.85);
+}
+.stepsLabelled .step[data-state='current'] .dot {
+  background: radial-gradient(circle, rgb(var(--tone)) 0 3.5px, rgba(var(--tone), 0.16) 4px);
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--tone), 0.7),
+    0 0 12px rgba(var(--tone), 0.5);
+}
+.stepsLabelled .step[data-state='next'] .dot {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-left: 9px;
+  white-space: nowrap;
+}
+.stepLabel {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.stepTime {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-3);
+  opacity: 0.8;
+}
+.step[data-state='done'] .stepLabel {
+  color: var(--text-2);
+}
+.step[data-state='current'] .stepLabel {
+  color: var(--text);
+  font-weight: 500;
+}
+.step[data-state='current'] .stepTime {
+  color: rgb(var(--tone));
+  opacity: 1;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+.actions button {
+  white-space: nowrap;
+}
+.action {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffd3a8;
+  background: linear-gradient(180deg, rgba(var(--warn-rgb), 0.34), rgba(var(--warn-rgb), 0.13));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 170, 0.22),
+    inset 0 0 0 1px rgba(var(--warn-rgb), 0.32);
+  transition: filter 0.2s var(--ease);
+}
+.live .action {
+  color: #d8fbec;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.09));
+  box-shadow:
+    inset 0 1px 0 rgba(220, 255, 240, 0.2),
+    inset 0 0 0 1px rgba(var(--accent-rgb), 0.3);
+}
+.action:hover {
+  filter: brightness(1.18);
+}
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--text-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.iconOnly {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+.ghost:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+.close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--text-3);
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.close:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+/* Phones, and laptops whose centre column is too narrow for one line: the floating bar
+   wraps, its actions on a row of their own */
+@media (max-width: 1439px) {
+  .float {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 10px;
+    padding: 12px;
+  }
+  .float .text {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+  }
+  .float .steps {
+    display: none;
+  }
+  .float .actions {
+    order: 5;
+    flex-basis: 100%;
+    padding-left: 44px;
+  }
+}
+
+@media (max-width: 1439px) {
+  .float {
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+@media (max-width: 1023px) {
+  .float {
+    align-self: stretch;
+  }
+}
+
+/*
+ * Phones, the tracker on Telemetry and Control: what and how much on top, the fix under it at
+ * full width, and the steps as a line of dots with only the current one named.
+ */
+@media (max-width: 1023px) {
+  .inline {
+    grid-template-columns: 32px minmax(0, 1fr) 28px;
+    grid-template-areas:
+      'icon text close'
+      '. reading reading'
+      'actions actions actions'
+      'steps steps steps';
+    column-gap: 12px;
+    row-gap: 12px;
+    padding: 14px 10px 14px 14px;
+  }
+  .inline > .icon {
+    grid-area: icon;
+  }
+  .inline > .text {
+    grid-area: text;
+    white-space: normal;
+  }
+  .inline > .close {
+    grid-area: close;
+    align-self: start;
+  }
+  .inline > .reading {
+    grid-area: reading;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: -6px;
+    padding: 0;
+    border-left: 0;
+  }
+  .inline > .actions {
+    grid-area: actions;
+  }
+  .inline > .actions > * {
+    flex: 1;
+  }
+  .actions > * {
+    justify-content: center;
+    text-align: center;
+  }
+  .inline > .stepsLabelled {
+    grid-area: steps;
+    min-width: 0;
+  }
+  .stepsLabelled .seg {
+    margin: 0 8px;
+  }
+  .stepsLabelled .step:not([data-state='current']) .stepText {
+    display: none;
+  }
+}

@@ -1,0 +1,338 @@
+.filters {
+  display: flex;
+  gap: 4px;
+}
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.filter:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.filter[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--surface-3);
+}
+.filter :global(.mono) {
+  color: var(--text);
+}
+
+.table {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0 -8px;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.3fr) 84px 92px minmax(150px, 1.1fr) 80px 100px minmax(180px, 1.4fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 0 12px 0 14px;
+  text-align: left;
+}
+.headRow {
+  height: 34px;
+  font-size: 12px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  transition: color 0.2s var(--ease);
+}
+.sort:hover,
+.sort[aria-pressed='true'] {
+  color: var(--text);
+}
+.end {
+  justify-self: end;
+}
+
+.item {
+  position: relative;
+  height: 46px;
+  border-radius: 11px;
+  font-size: 13px;
+  transition: background 0.2s var(--ease);
+}
+.item + .item::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 12px;
+  top: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.item:hover {
+  background: var(--surface-2);
+}
+/* Selected row: same treatment as in the list, so the selection reads the same everywhere */
+.item[aria-current='true'] {
+  background:
+    radial-gradient(80% 260% at 0% 50%, rgba(var(--accent-rgb), 0.11), rgba(var(--accent-rgb), 0.025) 50%, transparent 80%),
+    rgba(255, 255, 255, 0.03);
+}
+.item[aria-current='true']::before,
+.item[aria-current='true'] + .item::before {
+  display: none;
+}
+.item[aria-current='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.7);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.name > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.cls {
+  font-size: 11px;
+  color: var(--text-3);
+}
+.dim {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.unit {
+  margin-left: 3px;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.battery {
+  display: grid;
+  grid-template-columns: 1fr 26px 12px;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+}
+.battery :global(.mono) {
+  color: var(--text);
+  text-align: right;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Time on top, where and how soon below: two short lines instead of one that overflows */
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.contact .dim {
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*
+ * Phones: a row becomes a small card. Name and contact on top, the four figures in a row
+ * under them, each with its own caption; the column heads become a row of sort keys.
+ */
+@media (max-width: 1023px) {
+  .table {
+    margin: 0 -6px;
+  }
+  .body {
+    overflow: visible;
+  }
+  .headRow {
+    display: flex;
+    gap: 4px;
+    height: auto;
+    margin: 0 -8px 6px;
+    padding: 0 8px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .headRow::-webkit-scrollbar {
+    display: none;
+  }
+  .headRow > span {
+    flex: none;
+  }
+  .plain {
+    display: none;
+  }
+  .sort {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .sort[aria-pressed='true'] {
+    background: var(--surface-3);
+    box-shadow: none;
+  }
+
+  /*
+   * Name and class on top, the four figures in even columns, the next contact on a line of
+   * its own. Each card is a box, so what belongs to which craft is never in doubt.
+   */
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .item {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      'name name name name'
+      'alt bat temp link'
+      'contact contact contact contact';
+    gap: 12px 8px;
+    height: auto;
+    padding: 13px 14px 12px;
+    background: rgba(255, 255, 255, 0.025);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .item + .item::before {
+    display: none;
+  }
+  .item[aria-current='true'] {
+    box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.2);
+  }
+  .item > .name {
+    grid-area: name;
+    gap: 10px;
+  }
+  .name > span:last-child {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .cls {
+    font-weight: 400;
+  }
+  .item > .mode {
+    display: none;
+  }
+  .item > .contact {
+    grid-area: contact;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .item > .contact::before {
+    content: 'Contact';
+    flex: none;
+    margin-right: auto;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .item > .contact .dim {
+    font-size: 12px;
+  }
+  .item > [data-label] {
+    display: block;
+    justify-self: start;
+    white-space: nowrap;
+  }
+  .item > [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+  /* a figure and its unit or icon stay on one line under the caption */
+  .battery > :first-child,
+  .link > :first-child {
+    display: none;
+  }
+  .battery :global(.mono) {
+    text-align: left;
+  }
+  .battery > svg {
+    display: none;
+  }
+  .battery :global(.mono)::after,
+  .link :global(.mono)::after {
+    content: '%';
+    margin-left: 3px;
+    font-size: 11px;
+    color: var(--text-2);
+  }
+  .item > :nth-child(3) {
+    grid-area: alt;
+  }
+  .item > :nth-child(4) {
+    grid-area: bat;
+  }
+  .item > :nth-child(5) {
+    grid-area: temp;
+  }
+  .item > :nth-child(6) {
+    grid-area: link;
+  }
+}
+
+/* Tablets held upright: the cards two by two */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Laptops and landscape tablets: the columns tighten, then Mode and the signal bars give way */
+@container screen (max-width: 1000px) {
+  .row {
+    grid-template-columns: minmax(140px, 1.2fr) 76px 84px minmax(110px, 1fr) 70px 84px minmax(150px, 1.2fr);
+    gap: 12px;
+  }
+}
+@container screen (max-width: 790px) {
+  .row {
+    grid-template-columns: minmax(130px, 1.2fr) 80px minmax(96px, 1fr) 64px 44px minmax(136px, 1.2fr);
+  }
+  .row > :nth-child(2),
+  .link > :first-child {
+    display: none;
+  }
+}

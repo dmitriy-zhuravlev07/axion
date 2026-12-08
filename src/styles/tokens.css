@@ -1,0 +1,42 @@
+:root {
+  /* Base */
+  --bg: #0a0c0f;
+  --surface: rgba(17, 20, 25, 0.6);
+  --surface-2: rgba(255, 255, 255, 0.03);
+  --surface-3: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.12);
+
+  /* Text */
+  --text: #e8ecef;
+  --text-2: #8a929b;
+  --text-3: #565e67;
+
+  /*
+   * Colour discipline:
+   * - greys and white carry structure and normal data (nominal needs no colour);
+   * - --accent marks only what is live or selected: a few touches per screen;
+   * - --warn only for things that need attention, --crit only for critical.
+   */
+  --accent: #ddf5e8;
+  --accent-dim: rgba(221, 245, 232, 0.12);
+  --warn: #f0a35e;
+  --warn-dim: rgba(240, 163, 94, 0.12);
+  --crit: #ff5a4e;
+  /* rgb triplets for gradients and rim glows */
+  --accent-rgb: 221, 245, 232;
+  --warn-rgb: 240, 163, 94;
+
+  /* Shape */
+  --r-lg: 20px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --gap: 16px;
+
+  /* Type */
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --blur: blur(28px) saturate(140%);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

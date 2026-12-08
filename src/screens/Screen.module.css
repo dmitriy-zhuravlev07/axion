@@ -1,0 +1,137 @@
+/* Workspace screens: one large glass panel in the screen's columns, above the time dock */
+.panel {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  min-width: 0;
+  padding: 20px 20px 16px;
+}
+/* On the desktop grid a screen's width depends on the window: its tables read it from here */
+@media (min-width: 1024px) {
+  .panel {
+    container: screen / inline-size;
+  }
+}
+/* Fleet-wide screens take the list's and the centre's columns */
+.wide {
+  grid-column: 1 / 3;
+}
+/* Single-spacecraft screens take the centre's and the card's columns */
+.single {
+  grid-column: 2 / 4;
+}
+
+/* when the screen is narrow its tools drop to a second line rather than squeezing the name */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-height: 30px;
+}
+.head > * {
+  white-space: nowrap;
+}
+.title {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.sub {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.spacer {
+  flex: 1;
+}
+/* Quiet figures in a row: label above, value below, hairlines between */
+.kpis {
+  display: flex;
+}
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 22px;
+  border-left: 1px solid var(--line);
+}
+.kpi:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.kpiLabel {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.kpiValue {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.kpiUnit {
+  margin-left: 3px;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.live {
+  color: var(--accent);
+}
+.warn {
+  color: var(--warn);
+}
+.muted {
+  color: var(--text-3);
+}
+
+/*
+ * Phones: a screen is a page of its own. The header wraps, the figures sit two by two, and
+ * nothing scrolls inside: the page does.
+ */
+@media (max-width: 1023px) {
+  .panel {
+    gap: 16px;
+    padding: 16px 14px 14px;
+  }
+  .head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .spacer {
+    display: none;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 0;
+  }
+  .kpi:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .kpi:nth-child(even) {
+    padding: 0 0 0 16px;
+  }
+  .kpiUnit {
+    white-space: nowrap;
+  }
+}
+/* Tablets held upright: room for the four figures in one row */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .panel {
+    padding: 20px 20px 18px;
+  }
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kpi:nth-child(n) {
+    padding: 0 0 0 18px;
+    border-left: 1px solid var(--line);
+  }
+  .kpi:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

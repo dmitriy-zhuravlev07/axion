@@ -1,0 +1,464 @@
+.hoverInfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* Schedule lanes: name column, then the shared time track */
+.schedule {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lane {
+  display: grid;
+  grid-template-columns: 120px 1fr 86px;
+  gap: 14px;
+  align-items: center;
+}
+.lanes {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+/* Past and now span every lane, under the bars; the overlay covers the track column only */
+.overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 134px;
+  right: 100px;
+  pointer-events: none;
+}
+.gridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.035);
+}
+.past,
+.now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.past {
+  left: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.025));
+}
+.now {
+  width: 1px;
+  background: rgba(232, 236, 239, 0.55);
+  z-index: 1;
+}
+
+.hours {
+  position: relative;
+  height: 16px;
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+.hours span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.nowLabel {
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.row {
+  position: relative;
+  flex: 1;
+  min-height: 22px;
+  max-height: 34px;
+  border-radius: 7px;
+  transition: background 0.2s var(--ease);
+}
+.row:hover {
+  background: var(--surface-2);
+}
+.selected {
+  background:
+    radial-gradient(60% 300% at 0% 50%, rgba(var(--accent-rgb), 0.09), transparent 70%),
+    rgba(255, 255, 255, 0.025);
+}
+.craft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding-left: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+  text-align: left;
+}
+.selected .craft {
+  color: var(--text);
+}
+.track {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)) 0 50% / 100% 1px no-repeat;
+}
+
+.bar {
+  position: absolute;
+  top: 50%;
+  height: 8px;
+  margin-top: -4px;
+  min-width: 3px;
+  border-radius: 2px;
+  background: rgba(232, 236, 239, var(--q, 0.5));
+  transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+/* a wider invisible hit area: short passes are easy to point at */
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: -6px -3px;
+}
+.barPast {
+  background: rgba(255, 255, 255, 0.12);
+}
+.barLive {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.55);
+}
+.barHover {
+  background: var(--text);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+/* The Next column sits flush with the panel's right edge, inset like the names on the left */
+.nextHead {
+  padding-right: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+  text-align: right;
+}
+.next {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-right: 8px;
+  font-size: 12px;
+}
+/* one width for every code, so the times line up too */
+.next .code {
+  display: inline-block;
+  min-width: 32px;
+  text-align: center;
+}
+.next :global(.mono) {
+  color: var(--text);
+}
+
+/* Stations table */
+.stations {
+  display: flex;
+  flex-direction: column;
+}
+.stRow {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.4fr) minmax(150px, 1fr) minmax(220px, 1.3fr) 60px 170px;
+  align-items: center;
+  gap: 16px;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.stRow:last-child {
+  border-bottom: 0;
+}
+.stHead {
+  height: 30px;
+  font-size: 12px;
+  color: var(--text-2);
+  border-bottom-color: var(--line);
+}
+.end {
+  justify-self: end;
+}
+.stName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.code {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 2px 5px;
+  border-radius: 5px;
+  color: var(--text-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.coords {
+  font-size: 11px;
+  color: var(--text-3);
+}
+.nowCell,
+.nextCell {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.load {
+  display: grid;
+  grid-template-columns: 1fr 36px;
+  align-items: center;
+  gap: 10px;
+}
+.load :global(.mono) {
+  text-align: right;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.loadTrack {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.loadFill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: rgba(232, 236, 239, 0.6);
+}
+
+/* Legend: the schedule's marks, in the same drawing as the schedule */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-bottom: -6px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend i {
+  display: inline-block;
+  height: 8px;
+  border-radius: 2px;
+}
+.keyRamp {
+  width: 34px;
+  background: linear-gradient(90deg, rgba(232, 236, 239, 0.28), rgba(232, 236, 239, 0.88));
+}
+.keyLive {
+  width: 14px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.55);
+}
+.keyPast {
+  width: 14px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.legend .keyNow {
+  width: 1px;
+  height: 12px;
+  border-radius: 0;
+  background: rgba(232, 236, 239, 0.55);
+}
+
+/*
+ * Phones: each craft takes two lines, its name and next pass above and the whole width of the
+ * twelve hours below, so passes stay long enough to tap. Stations become short rows.
+ */
+@media (max-width: 1023px) {
+  .hint {
+    display: none;
+  }
+  .hoverInfo {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    width: 100%;
+  }
+  /* a long station name keeps its line; the count goes under it */
+  .under {
+    display: block;
+    margin: 4px 0 0;
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 10px 20px;
+    margin: 2px 0 4px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 11.5px;
+  }
+  .legend > :first-child,
+  .legend > :last-child {
+    grid-column: 1 / -1;
+  }
+  /*
+   * The schedule keeps its desktop shape, one line per craft, but wider than the screen: it
+   * scrolls sideways under the names, which stay put on the left.
+   */
+  .schedule {
+    margin: 0 -14px;
+    padding: 0 14px 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .schedule::-webkit-scrollbar {
+    display: none;
+  }
+  .schedule > * {
+    min-width: 740px;
+  }
+  .lane {
+    grid-template-columns: 96px minmax(0, 1fr) 76px;
+    gap: 10px;
+  }
+  .overlay {
+    left: 106px;
+    right: 86px;
+  }
+  .row {
+    flex: none;
+    min-height: 0;
+    height: 30px;
+  }
+  /* names (and the empty corner above them) pinned, on the panel's own dark, fading out */
+  .lane > :first-child {
+    position: sticky;
+    left: -14px;
+    z-index: 2;
+    align-self: stretch;
+    margin-left: -14px;
+    padding-left: 14px;
+    background: linear-gradient(90deg, #0f1216 calc(100% - 8px), rgba(15, 18, 22, 0));
+  }
+  .row > .craft {
+    border-radius: 0;
+    font-size: 12.5px;
+  }
+  .selected > .craft {
+    background:
+      linear-gradient(90deg, rgba(var(--accent-rgb), 0.08), transparent),
+      linear-gradient(90deg, #121519 calc(100% - 8px), rgba(18, 21, 25, 0));
+  }
+
+  .stHead {
+    display: none;
+  }
+  .stRow {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    grid-template-areas:
+      'name load'
+      'now now'
+      'next next';
+    gap: 6px 12px;
+    height: auto;
+    padding: 12px 2px;
+    font-size: 12.5px;
+  }
+  .stRow > :nth-child(1) {
+    grid-area: name;
+  }
+  .stRow > :nth-child(2) {
+    grid-area: now;
+  }
+  .stRow > :nth-child(3) {
+    grid-area: next;
+  }
+  .stRow > :nth-child(4) {
+    display: none;
+  }
+  .stRow > :nth-child(5) {
+    grid-area: load;
+  }
+  .coords {
+    display: none;
+  }
+  .stName {
+    font-size: 13.5px;
+  }
+  .nowCell::before,
+  .nextCell::before {
+    flex: none;
+    width: 40px;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .nowCell::before {
+    content: 'Now';
+  }
+  .nextCell::before {
+    content: 'Next';
+  }
+  .nowCell,
+  .nextCell {
+    color: var(--text-2);
+  }
+}
+
+/* Laptops and landscape tablets: the stations' columns tighten, coordinates give way first */
+@container screen (max-width: 1000px) {
+  .stRow {
+    grid-template-columns: minmax(170px, 1.3fr) minmax(130px, 1fr) minmax(150px, 1.1fr) 50px 120px;
+    gap: 12px;
+  }
+}
+@container screen (max-width: 860px) {
+  .coords {
+    display: none;
+  }
+}
+@container screen (max-width: 720px) {
+  .stRow {
+    grid-template-columns: minmax(120px, 1.2fr) minmax(110px, 1fr) minmax(120px, 1fr) 44px 90px;
+  }
+  .lane {
+    grid-template-columns: 104px 1fr 80px;
+    gap: 12px;
+  }
+  .overlay {
+    left: 116px;
+    right: 92px;
+  }
+}
+
+/* Short windows (768 px laptops, landscape tablets): the schedule keeps its rows, the stations
+   give up height first and scroll under their own header */
+@media (min-width: 1024px) {
+  .schedule {
+    flex: 1 0 auto;
+  }
+  .stations {
+    flex: 0 1 auto;
+    min-height: 96px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .stRow {
+    flex: none;
+  }
+  .stHead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #101317;
+  }
+}

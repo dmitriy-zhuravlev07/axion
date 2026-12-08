@@ -1,0 +1,259 @@
+.bar {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+}
+.word {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.22em;
+}
+.divider {
+  width: 1px;
+  height: 16px;
+  background: var(--line-strong);
+}
+.product {
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.center {
+  display: flex;
+  gap: 8px;
+}
+.pill {
+  border-radius: 16px;
+}
+.pill > div,
+.navScroll > div {
+  background: transparent;
+  border: 0;
+}
+.navScroll {
+  display: flex;
+  border-radius: inherit;
+}
+
+.right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 10px 0 14px;
+  border-radius: 14px;
+  color: var(--text-2);
+  transition: color 0.2s var(--ease);
+}
+.search:hover {
+  color: var(--text);
+}
+.kbd {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+
+.cluster {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 6px;
+  border-radius: 14px;
+}
+.iconBtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: var(--text-2);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.iconBtn:hover,
+.iconBtn[data-open] {
+  background: var(--surface-3);
+  color: var(--text);
+}
+.badge {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warn);
+  box-shadow: 0 0 0 2px #15191e;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--surface-3);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Globe/map is the Overview's background: elsewhere it steps back */
+.idle {
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.pill {
+  transition: opacity 0.4s var(--ease);
+}
+
+/* Phones: brand and actions on the first row, sections on the second; the globe/map switch
+   floats at the top right of the globe below */
+@media (max-width: 1023px) {
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+    margin: 0 -10px;
+    padding: calc(10px + env(safe-area-inset-top)) 10px 10px;
+    background: linear-gradient(to bottom, #0a0c0f calc(100% - 16px), rgba(10, 12, 15, 0));
+  }
+  .divider,
+  .product {
+    display: none;
+  }
+  .center {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    position: relative;
+    min-width: 0;
+  }
+  .center > nav {
+    flex: 1;
+    min-width: 0;
+  }
+  .navScroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .navScroll::-webkit-scrollbar {
+    display: none;
+  }
+  /* side room inside the scrolling strip: the rounded ends never clip the active tab */
+  .center > nav :global([role='group']) {
+    padding-inline: 4px;
+    min-width: max-content;
+  }
+  /* tabs at their own width; the side padding is tuned in TopBar so the next one peeks */
+  .center > nav :global([role='group']) button {
+    flex: none;
+    padding: 0 var(--tab-pad, 14px);
+  }
+  /* all five fit: they share the strip evenly */
+  .navScroll[data-fit] :global([role='group']) {
+    width: 100%;
+    min-width: 0;
+  }
+  .navScroll[data-fit] :global([role='group']) button {
+    flex: 1;
+  }
+  .center > :last-child {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+  }
+  /* the globe's switch only matters where the globe is the screen */
+  .center > .idle {
+    visibility: hidden;
+  }
+  .bar[data-scrolled] .center > :last-child {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .center > :last-child button {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .search {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .search > span,
+  .search > kbd {
+    display: none;
+  }
+}
+
+/* The tab strip's soft edges: shown only where tabs continue past them */
+@property --nav-fade-l {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --nav-fade-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@media (max-width: 1023px) {
+  .navScroll {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--nav-fade-l), #000 calc(100% - var(--nav-fade-r)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--nav-fade-l), #000 calc(100% - var(--nav-fade-r)), transparent 100%);
+    transition:
+      --nav-fade-l 0.3s var(--ease),
+      --nav-fade-r 0.3s var(--ease);
+  }
+  .navScroll[data-more~='left'] {
+    --nav-fade-l: 36px;
+  }
+  .navScroll[data-more~='right'] {
+    --nav-fade-r: 30px;
+  }
+}
+
+/* Landscape tablets: the header keeps the brand mark, the tabs and the search, nothing more */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .divider,
+  .product,
+  .search > kbd {
+    display: none;
+  }
+}
+
+/* Phones held sideways: height is what is short, so the sections join the brand's row */
+@media (max-width: 1023px) and (max-height: 520px) and (orientation: landscape) {
+  .bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 14px;
+    padding-bottom: 8px;
+  }
+  .center {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}

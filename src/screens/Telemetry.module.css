@@ -1,0 +1,343 @@
+/* legend and window travel together: if the header wraps they take the second line, right */
+.headTools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-right: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend i {
+  display: inline-block;
+}
+.keyEclipse {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: rgba(130, 150, 170, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.keyPass {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.keyForecast {
+  width: 14px;
+  height: 0;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.45);
+}
+
+.charts {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.chartRow {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.readout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.value {
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.unit {
+  margin-left: 3px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.state {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.range {
+  margin-top: auto;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.rangeCaption {
+  font-family: var(--font-sans);
+  color: var(--text-3);
+}
+
+.plotWrap {
+  position: relative;
+  min-width: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  background: rgba(0, 0, 0, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.plot {
+  display: block;
+}
+
+/* Eclipse: a cool shaded band, the night side of the orbit */
+.eclipse {
+  fill: rgba(130, 150, 170, 0.07);
+}
+/* Forecast side: a touch darker, so history reads as fact and the rest as model */
+.future {
+  fill: rgba(0, 0, 0, 0.16);
+}
+.ref line {
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-dasharray: 2 4;
+}
+.ref text {
+  fill: var(--text-3);
+  font-size: 10px;
+  font-family: var(--font-sans);
+}
+
+.line {
+  fill: none;
+  stroke: rgba(232, 236, 239, 0.85);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.lineWarn {
+  stroke: var(--warn);
+  filter: drop-shadow(0 0 4px rgba(var(--warn-rgb), 0.5));
+}
+.forecast {
+  stroke-dasharray: 3 4;
+  opacity: 0.5;
+}
+
+.pass {
+  fill: rgba(255, 255, 255, 0.6);
+}
+.passPast {
+  fill: rgba(255, 255, 255, 0.22);
+}
+
+.now {
+  stroke: rgba(232, 236, 239, 0.55);
+  stroke-width: 1;
+}
+.hover line {
+  stroke: rgba(255, 255, 255, 0.25);
+}
+.hover circle {
+  fill: var(--text);
+  stroke: rgba(10, 12, 15, 0.9);
+  stroke-width: 2;
+}
+.hover circle.dotWarn {
+  fill: var(--warn);
+}
+
+.axis {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 18px;
+  margin-top: -6px;
+}
+.ticks {
+  grid-column: 2;
+  position: relative;
+  height: 14px;
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+.ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.nowTick {
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+/* Operator commands: a quiet vertical mark where each completes on board; planned ones dashed */
+.event line {
+  stroke: rgba(232, 236, 239, 0.4);
+  stroke-dasharray: 1 3;
+}
+.event circle {
+  fill: var(--text);
+}
+.event text {
+  fill: var(--text-2);
+  font-size: 10.5px;
+  font-family: var(--font-sans);
+}
+.eventPlanned circle {
+  fill: none;
+  stroke: var(--text-2);
+}
+.eventPlanned line {
+  stroke: rgba(232, 236, 239, 0.22);
+}
+
+/* Where the fix brings the value back: a ring on the nominal line, filled once reached */
+.goal circle {
+  fill: rgb(10, 12, 15);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.7));
+}
+.goal text {
+  fill: var(--accent);
+  font-size: 10.5px;
+  font-family: var(--font-sans);
+}
+.goalReached circle {
+  fill: var(--text);
+  stroke: none;
+  filter: none;
+}
+.goalReached text {
+  fill: var(--text-2);
+}
+
+/* Dragging: the whole stack moves time; a grabbing hand says so */
+.dragging,
+.dragging .plotWrap {
+  cursor: grabbing;
+}
+
+/* The value under the cursor, beside its dot */
+.tag rect {
+  fill: rgba(14, 17, 21, 0.92);
+  stroke: rgba(255, 255, 255, 0.12);
+}
+.tag text {
+  fill: var(--text);
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+/* Axis: what is under the cursor, and how far that is from the clock */
+.hint {
+  align-self: center;
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.ticks span {
+  transition: opacity 0.15s var(--ease);
+}
+.hoverTick {
+  top: -3px;
+  display: inline-flex;
+  gap: 6px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: var(--text);
+  background: rgba(14, 17, 21, 0.95);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  opacity: 1 !important;
+}
+.hoverRel {
+  position: static !important;
+  transform: none !important;
+  font-family: var(--font-sans);
+  color: var(--text-2);
+}
+.nowTickActive {
+  color: var(--accent);
+}
+
+/*
+ * Phones: each figure reads above its chart, charts take the full width at a set height, and
+ * a vertical swipe over them scrolls the page while a sideways one moves time.
+ */
+@media (max-width: 1023px) {
+  .tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: -4px;
+  }
+  .legend {
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    font-size: 11.5px;
+  }
+  .charts {
+    flex: none;
+    gap: 18px;
+  }
+  .chartRow {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .readout {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'label label range'
+      'value state state';
+    align-items: baseline;
+    column-gap: 10px;
+    row-gap: 2px;
+    padding-top: 10px;
+  }
+  .readout > :nth-child(1) {
+    grid-area: label;
+  }
+  .readout > :nth-child(2) {
+    grid-area: value;
+  }
+  .readout > :nth-child(3) {
+    grid-area: state;
+  }
+  .readout > :nth-child(4) {
+    grid-area: range;
+    margin: 0;
+  }
+  .value {
+    font-size: 24px;
+  }
+  .plotWrap {
+    touch-action: pan-y;
+  }
+  .axis {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    margin-top: -8px;
+  }
+  .ticks {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hint {
+    grid-row: 2;
+    justify-self: center;
+  }
+}

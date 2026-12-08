@@ -1,0 +1,38 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.off {
+  fill: rgba(255, 255, 255, 0.045);
+}
+/* below the threshold: a faint warm floor, so the limit reads without a line */
+.offFloor {
+  fill: rgba(var(--warn-rgb), 0.08);
+}
+.on {
+  fill: var(--accent);
+}
+.onWarn {
+  fill: var(--warn);
+}
+.glow {
+  fill: rgba(var(--accent-rgb), 0.55);
+}
+.glowWarn {
+  fill: rgba(var(--warn-rgb), 0.55);
+}
+
+.xLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-3);
+}

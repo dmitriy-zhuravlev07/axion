@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: iOS reports the notch and home-indicator insets the layout keeps clear of -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Axion — Fleet Operations</title>
+    <meta name="description" content="A working operations dashboard for a fictional satellite fleet: live orbits on a 3D globe, ground-station coverage, telemetry and commanding." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c0f" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Link previews. Most scrapers need absolute URLs: once the site has its address, put it in
+         front of og-image.jpg (e.g. https://example.com/axion/og-image.jpg) and fill og:url. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Axion" />
+    <meta property="og:title" content="Axion — Fleet Operations" />
+    <meta property="og:description" content="A working operations dashboard for a fictional satellite fleet: live orbits, coverage, telemetry and commanding." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Axion dashboard: a dotted Earth with satellite orbits between the fleet list and the selected spacecraft's card" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      html, body { margin: 0; background: #0a0c0f; }
+      /* boot screen: shown before any script runs, dissolved by the app on its first frame */
+      #boot {
+        position: fixed; inset: 0; z-index: 100;
+        display: grid; place-items: center; align-content: center; gap: 22px;
+        background: radial-gradient(120% 90% at 50% 45%, #0f1318 0%, #0a0c0f 60%);
+        color: #e8ecef;
+        font: 12px/1 system-ui, sans-serif; letter-spacing: 0.01em;
+        transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      #boot.out { opacity: 0; pointer-events: none; }
+      #boot .line { position: relative; width: 112px; height: 1px; overflow: hidden; background: rgba(255, 255, 255, 0.07); }
+      #boot .line::after {
+        content: ''; position: absolute; inset: 0; width: 40%;
+        background: linear-gradient(90deg, transparent, rgba(221, 245, 232, 0.7), transparent);
+        animation: boot-sweep 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      #boot p { margin: 0; color: #565e67; }
+      @keyframes boot-sweep { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { #boot .line::after { animation: none; transform: translateX(75%); } }
+    </style>
+  </head>
+  <body>
+    <div id="boot" role="status" aria-label="Loading">
+      <svg width="44" height="44" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <circle cx="13" cy="13" r="6" stroke="currentColor" stroke-width="1.2" />
+        <g transform="rotate(-24 13 13)">
+          <ellipse cx="13" cy="13" rx="12" ry="4.6" stroke="currentColor" stroke-opacity=".3" stroke-width=".8" />
+          <circle r="1.4" fill="#ddf5e8">
+            <animateMotion dur="2.4s" repeatCount="indefinite" path="M25 13 a12 4.6 0 1 1 -24 0 a12 4.6 0 1 1 24 0" />
+          </circle>
+        </g>
+      </svg>
+      <div class="line"></div>
+      <p>Propagating orbits</p>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
