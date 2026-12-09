@@ -4,6 +4,8 @@
 
 **A working operations dashboard for a fictional satellite fleet:** live orbits on a 3D globe, ground-station coverage, telemetry and commanding, built as a front-end portfolio piece.
 
+[Open the live demo](https://axion.dzlabs.workers.dev/)
+
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
