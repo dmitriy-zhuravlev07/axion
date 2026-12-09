@@ -13,7 +13,7 @@
 ![Zustand](https://img.shields.io/badge/Zustand-5-443E38?style=flat-square)
 ![satellite.js](https://img.shields.io/badge/satellite.js-SGP4-0B3D91?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/code-MIT-ddf5e8?style=flat-square)
-[Open the live demo](https://axion.dzlabs.workers.dev/)
+![Open the live demo](https://axion.dzlabs.workers.dev/)
 
 ![Axion Overview: the fleet list, a dotted 3D Earth with orbits and the selected spacecraft's card, under a thermal-drift alert](docs/screenshots/overview.webp)
 
