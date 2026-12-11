@@ -67,7 +67,6 @@ button:focus-visible {
     radial-gradient(120% 50% at 50% -8%, rgba(255, 255, 255, 0.035), transparent 70%),
     var(--surface);
   backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
   border: 1px solid transparent;
   border-radius: var(--r-lg);
   box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
