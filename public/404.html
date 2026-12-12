@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Page not found · Axion</title>
+    <meta name="description" content="There is nothing at this address. Head back to the Axion fleet dashboard." />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c0f" />
+    <!-- Root-relative paths and inline styles: the host serves this page at any depth (/a/b/c),
+         where ./ paths would point at folders that don't exist. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      /* the app's tokens (src/styles/tokens.css), trimmed to what this page uses */
+      :root {
+        --bg: #0a0c0f;
+        --surface: rgba(17, 20, 25, 0.6);
+        --line: rgba(255, 255, 255, 0.07);
+        --line-strong: rgba(255, 255, 255, 0.12);
+        --text: #e8ecef;
+        --text-2: #8a929b;
+        --text-3: #565e67;
+        --accent: #ddf5e8;
+        --accent-rgb: 221, 245, 232;
+        --warn: #f0a35e;
+        --warn-rgb: 240, 163, 94;
+        --r-lg: 20px;
+        --r-md: 12px;
+        --font-sans: 'Geist', system-ui, sans-serif;
+        --font-mono: 'Geist Mono', ui-monospace, monospace;
+        --blur: blur(28px) saturate(140%);
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        -webkit-tap-highlight-color: transparent;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+        overflow-x: hidden;
+        font: 14px/1.5 var(--font-sans);
+        color: var(--text);
+        background: radial-gradient(120% 90% at 50% 40%, #0f1318 0%, var(--bg) 60%) fixed var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      :focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.6); outline-offset: 2px; }
+
+      /* a sparse star field, like the one behind the globe */
+      .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.5;
+        background-image:
+          radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+          radial-gradient(1px 1px at 78% 12%, #fff, transparent),
+          radial-gradient(1px 1px at 64% 72%, #fff, transparent),
+          radial-gradient(1px 1px at 22% 82%, #fff, transparent),
+          radial-gradient(1px 1px at 90% 54%, #fff, transparent),
+          radial-gradient(1px 1px at 40% 8%, rgba(255, 255, 255, 0.6), transparent),
+          radial-gradient(1px 1px at 6% 52%, rgba(255, 255, 255, 0.6), transparent),
+          radial-gradient(1px 1px at 52% 92%, rgba(255, 255, 255, 0.6), transparent);
+      }
+
+      /* ── Header: the app's brand block ─────────────────────────────── */
+      header {
+        position: relative;
+        align-self: stretch;
+        display: flex;
+        padding: 4px 4px 0;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; border-radius: 10px; }
+      .word { font-weight: 600; font-size: 14px; letter-spacing: 0.22em; }
+      .divider { width: 1px; height: 16px; background: var(--line-strong); }
+      .product { color: var(--text-2); white-space: nowrap; }
+
+      /* ── Content ───────────────────────────────────────────────────── */
+      main {
+        position: relative;
+        flex: 1;
+        width: min(440px, 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 0 48px;
+      }
+
+      /* 404 with the app's dotted Earth as the zero */
+      .scene { width: 100%; height: auto; margin-bottom: 8px; overflow: visible; }
+      .scene .digit { font: 300 150px/1 var(--font-sans); letter-spacing: -0.04em; fill: url(#digit); }
+      .scene .dots path { fill: none; stroke: #dfe7e9; stroke-width: 2.1; stroke-linecap: round; }
+      .scene .orbit { fill: none; stroke-width: 1; stroke-dasharray: 2 4; animation: orbit 6s linear infinite; }
+      .scene .orbit.back { stroke: rgba(255, 255, 255, 0.14); }
+      .scene .orbit.front { stroke: rgba(255, 255, 255, 0.34); }
+      .scene .craft { fill: var(--warn); }
+      .scene .ring { fill: none; stroke: var(--warn); stroke-width: 1; stroke-opacity: 0.55; }
+      .scene .ping { fill: none; stroke: var(--warn); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: ping 2.4s var(--ease) infinite; }
+      .scene .ping.late { animation-delay: 1.2s; }
+      @keyframes orbit { to { stroke-dashoffset: -24; } }
+      @keyframes ping { from { transform: scale(1); opacity: 0.6; } to { transform: scale(3.2); opacity: 0; } }
+
+      .panel {
+        position: relative;
+        width: 100%;
+        padding: 26px 26px 24px;
+        background: radial-gradient(120% 50% at 50% -8%, rgba(255, 255, 255, 0.035), transparent 70%), var(--surface);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        border-radius: var(--r-lg);
+        box-shadow: inset 0 0 0 1px var(--line-strong), 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 14px;
+        font: 500 12px/1 var(--font-mono);
+        color: var(--text-2);
+      }
+      .eyebrow::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--warn);
+        box-shadow: 0 0 0 3px rgba(var(--warn-rgb), 0.14);
+      }
+      h1 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+      .lead { margin: 10px 0 0; color: var(--text-2); }
+
+      /* what was asked for, in the operator menu's key/value rows */
+      .readout { margin: 20px 0 0; padding: 0; border-top: 1px solid var(--line); }
+      .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .row dt { flex: none; color: var(--text-2); font-size: 13px; }
+      .row dd { min-width: 0; margin: 0; font: 13px/1.4 var(--font-mono); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .row dd.warn { color: var(--warn); }
+
+      .home {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 40px;
+        margin-top: 22px;
+        border-radius: var(--r-md);
+        font: 500 13px/1 var(--font-sans);
+        color: #0c0e11;
+        background: var(--accent);
+        box-shadow: 0 10px 30px -10px rgba(var(--accent-rgb), 0.5);
+        transition: filter 0.2s var(--ease);
+      }
+      .home:hover { filter: brightness(1.06); }
+      .home svg { flex: none; }
+
+      .note { margin: 0; font-size: 11px; color: var(--text-3); text-align: center; }
+
+      /* entrance: the same soft rise the app's panels use */
+      .in { animation: rise 0.7s var(--ease) both; }
+      .in:nth-child(2) { animation-delay: 0.08s; }
+      .in:nth-child(3) { animation-delay: 0.16s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+      @media (max-width: 480px) {
+        .product, .divider { display: none; }
+        .panel { padding: 22px 20px 20px; }
+        h1 { font-size: 22px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .in, .scene .orbit, .scene .ping { animation: none; }
+        .scene .ping { opacity: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <header>
+      <a class="brand" href="/" aria-label="Axion Fleet Operations, home">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <circle cx="13" cy="13" r="6" stroke="currentColor" stroke-width="1.5" />
+          <ellipse cx="13" cy="13" rx="12" ry="4.6" transform="rotate(-24 13 13)" stroke="currentColor" stroke-opacity=".4" />
+          <circle cx="23.2" cy="8.4" r="1.6" fill="#ddf5e8" />
+        </svg>
+        <span class="word">AXION</span>
+        <span class="divider"></span>
+        <span class="product">Fleet Operations</span>
+      </a>
+    </header>
+
+    <main>
+      <svg class="scene in" viewBox="0 0 440 190" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="digit" x1="0" y1="40" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#e8ecef" />
+            <stop offset="1" stop-color="#e8ecef" stop-opacity=".28" />
+          </linearGradient>
+          <radialGradient id="atmo" cx="220" cy="96" r="88" gradientUnits="userSpaceOnUse">
+            <stop offset=".7" stop-color="#ddf5e8" stop-opacity=".16" />
+            <stop offset=".8" stop-color="#ddf5e8" stop-opacity=".05" />
+            <stop offset="1" stop-color="#ddf5e8" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="body" cx="196" cy="72" r="96" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#151b21" />
+            <stop offset="1" stop-color="#0a0d10" />
+          </radialGradient>
+          <radialGradient id="rim" cx="220" cy="96" r="62" gradientUnits="userSpaceOnUse">
+            <stop offset=".78" stop-color="#ddf5e8" stop-opacity="0" />
+            <stop offset="1" stop-color="#ddf5e8" stop-opacity=".2" />
+          </radialGradient>
+        </defs>
+
+        <text class="digit" x="70" y="148" text-anchor="middle">4</text>
+        <text class="digit" x="370" y="148" text-anchor="middle">4</text>
+
+        <circle cx="220" cy="96" r="88" fill="url(#atmo)" />
+        <!-- the orbit's far side, behind the planet -->
+        <ellipse class="orbit back" cx="220" cy="96" rx="104" ry="24" transform="rotate(-16 220 96)" />
+        <circle cx="220" cy="96" r="62" fill="url(#body)" />
+        <!-- land: the app's dot grid over world-atlas 110m, seen from above the Atlantic -->
+        <g class="dots">
+          <path stroke-opacity=".22" d="M192.9 151.0h0M189.3 149.1h0M191.0 149.7h0M187.6 147.8h0M189.3 148.3h0M186.3 146.4h0M188.1 147.0h0M184.7 144.8h0M186.4 145.4h0M182.0 142.7h0M183.6 143.3h0M185.4 143.8h0M181.0 141.1h0M182.7 141.7h0M270.1 127.0h0M271.3 126.4h0M271.8 124.2h0M273.0 121.6h0M272.8 119.6h0M274.1 119.0h0M275.7 115.9h0M161.8 76.1h0M162.0 76.8h0M162.8 73.5h0M163.0 74.2h0M275.5 76.3h0M277.2 72.9h0M163.9 70.4h0M164.0 71.1h0M275.2 72.8h0M275.9 71.4h0M276.1 70.7h0M276.1 70.0h0M165.2 68.0h0M165.2 68.7h0M273.7 70.6h0M274.2 69.9h0M274.6 69.2h0M274.8 68.6h0M274.8 67.9h0M166.6 65.0h0M166.5 65.7h0M166.6 66.4h0M272.7 67.8h0M273.1 67.1h0M273.3 66.4h0M273.5 65.8h0M273.4 65.1h0M168.0 62.8h0M168.0 63.4h0M271.4 65.1h0M271.8 64.4h0M272.0 63.7h0M272.0 63.0h0M169.6 60.6h0M169.6 61.3h0M270.1 62.4h0M270.3 61.7h0M270.4 61.0h0M270.3 60.4h0M171.4 57.9h0M171.3 58.6h0M268.5 60.0h0M268.7 59.3h0M268.7 58.7h0M268.6 58.0h0M173.2 56.0h0M173.1 56.7h0M266.7 57.7h0M266.9 57.0h0M266.9 56.4h0M266.7 55.7h0M175.2 53.5h0M175.0 54.2h0M175.0 54.9h0M264.9 55.5h0M265.0 54.8h0M265.0 54.1h0M264.8 53.4h0M177.1 51.9h0M176.9 52.6h0M262.9 53.5h0M263.1 52.9h0M263.0 52.2h0M262.8 51.5h0M179.3 49.6h0M179.1 50.3h0M260.9 51.5h0M261.0 50.8h0M260.9 50.1h0M260.6 49.5h0M181.7 47.5h0M181.3 48.2h0M181.2 48.8h0M258.8 49.0h0M258.7 48.4h0M258.4 47.7h0M183.8 46.2h0M183.5 46.8h0M256.6 47.4h0M256.5 46.7h0M256.1 46.0h0M186.3 44.3h0M185.9 44.9h0M254.3 45.8h0M254.2 45.1h0M253.8 44.5h0M189.0 42.6h0M188.4 43.3h0M188.1 44.0h0M251.9 43.9h0M251.5 43.2h0M251.0 42.5h0M191.2 41.6h0M190.7 42.3h0M249.4 42.5h0M249.1 41.9h0M248.4 41.2h0M193.9 40.1h0M193.3 40.8h0M246.9 41.5h0M246.7 40.8h0M246.1 40.1h0M197.0 38.7h0M196.2 39.4h0M195.7 40.0h0M244.1 39.7h0M243.4 39.0h0M200.1 37.5h0M199.1 38.2h0M241.6 38.9h0M241.0 38.2h0M240.0 37.6h0M201.4 37.7h0M238.4 37.5h0M237.5 36.9h0M235.9 36.9h0M234.9 36.3h0M233.5 35.7h0" />
+          <path stroke-opacity=".4" d="M184.5 142.2h0M186.4 142.7h0M180.0 139.4h0M181.8 139.9h0M183.6 140.5h0M185.6 140.9h0M187.7 141.4h0M179.2 137.6h0M181.0 138.1h0M182.8 138.6h0M179.0 135.8h0M252.4 137.9h0M254.5 137.5h0M256.6 137.0h0M251.6 136.1h0M253.9 135.7h0M256.0 135.3h0M258.0 134.8h0M260.0 134.3h0M252.1 134.0h0M254.3 133.6h0M256.5 133.2h0M258.5 132.7h0M260.5 132.2h0M262.4 131.7h0M251.4 132.0h0M253.7 131.6h0M255.9 131.2h0M258.0 130.8h0M260.1 130.3h0M262.0 129.8h0M263.9 129.3h0M251.7 129.8h0M254.0 129.4h0M256.2 129.0h0M258.4 128.6h0M260.4 128.1h0M262.4 127.6h0M264.2 127.1h0M266.0 126.6h0M250.8 127.6h0M253.2 127.3h0M255.5 126.9h0M257.7 126.5h0M259.8 126.0h0M261.8 125.5h0M263.7 125.0h0M265.5 124.5h0M267.3 124.0h0M249.9 125.4h0M252.3 125.1h0M254.6 124.7h0M256.9 124.3h0M259.0 123.8h0M261.1 123.4h0M263.1 122.9h0M265.0 122.4h0M266.8 121.9h0M268.4 121.3h0M270.0 120.8h0M252.6 122.6h0M254.9 122.2h0M257.2 121.8h0M259.4 121.4h0M261.5 120.9h0M263.5 120.4h0M265.4 119.9h0M267.2 119.4h0M268.9 118.9h0M270.5 118.3h0M253.9 119.9h0M256.2 119.5h0M258.4 119.1h0M260.6 118.6h0M262.6 118.2h0M264.6 117.7h0M266.4 117.2h0M268.2 116.7h0M269.9 116.1h0M271.4 115.5h0M254.1 117.3h0M256.4 116.9h0M258.6 116.5h0M260.7 116.1h0M262.8 115.6h0M264.8 115.1h0M266.6 114.6h0M268.4 114.1h0M270.1 113.5h0M254.2 114.7h0M256.5 114.3h0M258.7 113.9h0M260.8 113.5h0M262.9 113.0h0M264.9 112.5h0M266.7 112.0h0M268.5 111.5h0M270.2 110.9h0M257.7 111.4h0M259.9 111.0h0M262.0 110.6h0M264.1 110.1h0M266.0 109.6h0M267.8 109.1h0M269.6 108.5h0M271.2 108.0h0M261.1 108.1h0M263.1 107.6h0M265.1 107.1h0M267.0 106.6h0M268.8 106.1h0M270.5 105.5h0M272.1 105.0h0M273.5 104.4h0M262.1 105.1h0M264.1 104.6h0M266.1 104.1h0M267.9 103.6h0M269.6 103.1h0M271.3 102.5h0M272.8 102.0h0M274.2 101.4h0M265.0 101.6h0M266.9 101.1h0M268.7 100.6h0M270.3 100.1h0M271.9 99.5h0M273.4 98.9h0M274.8 98.3h0M276.0 97.7h0M266.8 98.3h0M268.6 97.8h0M270.3 97.3h0M271.9 96.7h0M273.3 96.1h0M274.7 95.5h0M275.9 94.9h0M269.1 94.8h0M270.7 94.2h0M272.3 93.6h0M273.7 93.1h0M274.9 92.5h0M276.1 91.8h0M269.8 91.6h0M271.4 91.1h0M272.8 90.5h0M271.0 88.3h0M272.4 87.7h0M273.7 87.1h0M274.9 86.4h0M161.5 80.1h0M162.0 80.8h0M272.7 84.5h0M273.9 83.9h0M275.0 83.3h0M276.0 82.6h0M162.4 77.5h0M162.8 78.1h0M272.8 81.4h0M274.0 80.7h0M275.0 80.1h0M275.8 79.5h0M163.3 74.8h0M272.8 78.2h0M273.8 77.6h0M274.7 77.0h0M164.2 71.7h0M164.5 72.4h0M272.2 75.4h0M274.0 74.1h0M165.5 69.4h0M165.9 70.1h0M272.3 71.9h0M273.1 71.3h0M166.9 67.1h0M167.3 67.7h0M270.5 69.8h0M271.4 69.1h0M272.1 68.5h0M168.1 64.1h0M168.4 64.8h0M269.5 67.1h0M270.3 66.4h0M271.0 65.7h0M169.7 61.9h0M170.0 62.6h0M268.4 64.4h0M269.1 63.7h0M269.7 63.1h0M171.3 59.3h0M171.5 60.0h0M171.9 60.6h0M266.9 62.0h0M267.6 61.4h0M268.1 60.7h0M173.2 57.4h0M173.4 58.0h0M265.2 59.7h0M265.9 59.1h0M266.4 58.4h0M175.1 55.5h0M175.4 56.2h0M263.5 57.5h0M264.2 56.8h0M264.6 56.2h0M177.0 53.3h0M177.2 54.0h0M262.1 54.9h0M262.6 54.2h0M179.0 50.9h0M179.1 51.6h0M260.2 52.8h0M260.7 52.2h0M181.2 49.5h0M181.4 50.2h0M258.0 51.1h0M258.5 50.4h0M258.8 49.7h0M183.4 47.5h0M183.5 48.2h0M256.2 48.7h0M256.5 48.1h0M185.7 45.6h0M185.7 46.3h0M253.9 47.2h0M254.2 46.5h0M188.1 44.6h0M188.3 45.3h0M251.8 45.3h0M251.9 44.6h0M190.5 42.9h0M190.6 43.6h0M249.3 43.9h0M249.5 43.2h0M193.1 41.5h0M193.1 42.2h0M246.7 42.9h0M246.9 42.2h0M195.6 40.7h0M195.7 41.4h0M244.4 41.0h0M244.4 40.4h0M198.2 39.5h0M198.3 40.2h0M200.9 38.4h0M239.2 38.9h0M239.0 38.2h0" />
+          <path stroke-opacity=".6" d="M184.8 139.1h0M186.9 139.6h0M189.1 140.0h0M180.8 136.4h0M182.8 136.9h0M184.8 137.3h0M187.0 137.8h0M189.2 138.2h0M176.6 133.3h0M178.4 133.9h0M180.2 134.4h0M182.2 134.9h0M184.2 135.3h0M186.4 135.8h0M188.6 136.2h0M190.9 136.5h0M176.6 131.4h0M178.4 131.9h0M180.3 132.4h0M182.3 132.9h0M184.4 133.4h0M186.6 133.8h0M188.8 134.2h0M191.2 134.6h0M175.4 129.1h0M177.2 129.6h0M179.1 130.1h0M181.1 130.6h0M183.2 131.1h0M185.4 131.5h0M187.7 131.9h0M190.0 132.3h0M192.5 132.6h0M185.8 129.4h0M188.1 129.8h0M190.5 130.1h0M192.9 130.5h0M195.4 130.8h0M251.8 115.1h0M250.7 112.6h0M253.1 112.2h0M255.5 111.8h0M249.5 110.0h0M252.0 109.7h0M254.4 109.3h0M256.7 108.9h0M258.9 108.5h0M250.7 107.1h0M253.2 106.8h0M255.5 106.4h0M257.8 106.0h0M260.0 105.6h0M249.4 104.5h0M251.9 104.2h0M254.3 103.8h0M256.6 103.4h0M258.8 103.0h0M260.9 102.6h0M263.0 102.1h0M246.9 102.1h0M249.4 101.8h0M251.8 101.4h0M254.2 101.0h0M256.5 100.7h0M258.7 100.2h0M260.9 99.8h0M263.0 99.3h0M264.9 98.8h0M247.9 99.1h0M250.4 98.8h0M252.8 98.4h0M255.1 98.1h0M257.4 97.7h0M259.6 97.2h0M261.7 96.8h0M263.7 96.3h0M265.6 95.8h0M267.4 95.3h0M251.5 95.8h0M253.9 95.4h0M256.2 95.0h0M258.4 94.6h0M260.5 94.2h0M262.6 93.7h0M264.6 93.2h0M266.4 92.7h0M268.2 92.2h0M162.6 84.8h0M253.6 92.6h0M255.9 92.2h0M258.1 91.8h0M260.2 91.4h0M262.3 90.9h0M264.2 90.4h0M266.1 89.9h0M267.8 89.4h0M269.5 88.8h0M162.6 81.5h0M163.3 82.1h0M254.5 89.6h0M256.8 89.2h0M259.0 88.8h0M261.0 88.3h0M263.0 87.8h0M264.9 87.3h0M266.7 86.8h0M268.4 86.3h0M257.6 86.2h0M259.7 85.7h0M261.7 85.3h0M263.6 84.8h0M265.4 84.3h0M267.1 83.7h0M270.2 82.6h0M271.6 82.0h0M258.2 83.2h0M260.3 82.7h0M262.2 82.2h0M264.1 81.7h0M265.8 81.2h0M269.0 80.1h0M270.3 79.5h0M271.6 78.9h0M259.9 79.9h0M261.8 79.4h0M263.7 78.9h0M267.0 77.8h0M268.5 77.2h0M269.8 76.6h0M271.1 76.0h0M261.4 76.7h0M263.2 76.1h0M264.9 75.6h0M266.4 75.0h0M267.9 74.4h0M269.2 73.8h0M270.4 73.2h0M167.8 68.4h0M168.5 69.1h0M262.6 73.4h0M264.2 72.8h0M265.8 72.3h0M267.2 71.7h0M268.4 71.0h0M269.6 70.4h0M168.8 65.5h0M169.4 66.1h0M263.5 70.1h0M265.0 69.5h0M266.3 68.9h0M267.5 68.3h0M268.6 67.7h0M170.5 63.3h0M171.1 63.9h0M262.7 67.5h0M264.1 66.9h0M265.4 66.3h0M266.5 65.7h0M267.5 65.0h0M172.4 61.3h0M173.1 62.0h0M262.6 64.5h0M263.9 63.9h0M173.8 58.7h0M174.4 59.4h0M264.4 60.4h0M175.9 56.9h0M176.6 57.5h0M262.7 58.1h0M177.7 54.6h0M178.3 55.3h0M261.5 55.6h0M179.4 52.3h0M179.9 53.0h0M180.6 53.6h0M258.7 54.1h0M259.6 53.5h0M181.8 50.9h0M182.5 51.5h0M256.4 52.4h0M257.3 51.7h0M183.9 48.9h0M184.4 49.5h0M255.0 50.1h0M255.7 49.4h0M186.0 47.0h0M186.5 47.6h0M187.2 48.3h0M252.6 48.5h0M253.4 47.8h0M188.7 46.0h0M250.7 46.6h0M251.3 45.9h0M190.9 44.3h0M248.1 45.2h0M248.8 44.6h0M193.3 42.9h0M193.9 43.5h0M245.2 44.2h0M246.1 43.5h0M196.2 42.0h0M197.0 42.7h0M243.4 42.4h0M244.1 41.7h0M202.0 40.4h0M238.3 40.2h0M204.6 39.4h0M236.0 38.9h0M207.2 38.5h0M209.8 37.8h0M211.1 38.4h0M212.8 37.3h0M216.9 38.2h0" />
+          <path stroke-opacity=".85" d="M175.6 127.0h0M177.4 127.6h0M179.4 128.0h0M181.4 128.5h0M183.6 129.0h0M174.6 124.6h0M176.5 125.1h0M178.4 125.6h0M180.4 126.0h0M182.5 126.5h0M184.8 126.9h0M187.0 127.3h0M189.4 127.7h0M191.8 128.0h0M194.3 128.3h0M196.9 128.6h0M172.0 121.5h0M173.8 122.0h0M175.6 122.6h0M177.5 123.1h0M179.5 123.5h0M181.6 124.0h0M183.8 124.4h0M186.1 124.8h0M188.4 125.2h0M190.8 125.5h0M193.3 125.8h0M195.9 126.1h0M198.4 126.4h0M170.2 118.5h0M171.8 119.1h0M173.5 119.6h0M175.4 120.1h0M177.3 120.6h0M179.4 121.1h0M181.5 121.5h0M183.7 122.0h0M186.0 122.4h0M188.4 122.7h0M190.8 123.1h0M193.3 123.4h0M195.9 123.7h0M198.5 124.0h0M168.0 115.3h0M169.5 115.9h0M171.1 116.4h0M172.9 117.0h0M174.7 117.5h0M176.6 118.0h0M178.6 118.5h0M180.7 118.9h0M182.9 119.3h0M185.2 119.7h0M187.5 120.1h0M189.9 120.5h0M192.4 120.8h0M194.9 121.1h0M197.5 121.4h0M166.5 112.2h0M167.9 112.8h0M169.4 113.4h0M171.1 113.9h0M172.8 114.5h0M174.7 115.0h0M176.6 115.5h0M178.6 115.9h0M180.8 116.4h0M183.0 116.8h0M185.2 117.2h0M187.6 117.6h0M190.0 117.9h0M192.5 118.2h0M195.0 118.5h0M197.6 118.8h0M200.3 119.0h0M165.1 109.1h0M166.5 109.7h0M167.9 110.3h0M169.5 110.8h0M171.1 111.4h0M172.9 111.9h0M174.7 112.4h0M176.7 112.9h0M178.7 113.4h0M180.9 113.8h0M183.1 114.2h0M185.4 114.6h0M187.7 115.0h0M190.1 115.3h0M192.6 115.7h0M195.2 115.9h0M197.8 116.2h0M200.4 116.4h0M165.6 106.7h0M167.0 107.3h0M168.5 107.9h0M170.1 108.4h0M171.8 109.0h0M173.6 109.5h0M175.5 110.0h0M177.6 110.5h0M179.6 110.9h0M181.8 111.4h0M184.1 111.8h0M186.4 112.1h0M188.8 112.5h0M191.3 112.8h0M193.8 113.1h0M196.4 113.4h0M166.2 104.3h0M167.6 104.9h0M169.2 105.4h0M170.9 106.0h0M172.6 106.5h0M174.5 107.0h0M176.5 107.5h0M178.5 108.0h0M180.7 108.4h0M182.9 108.9h0M185.2 109.2h0M187.5 109.6h0M166.9 101.8h0M168.4 102.4h0M170.0 103.0h0M171.8 103.5h0M173.6 104.0h0M175.5 104.5h0M177.5 105.0h0M179.6 105.5h0M181.8 105.9h0M184.0 106.3h0M186.4 106.7h0M167.8 99.4h0M169.3 100.0h0M171.0 100.5h0M172.8 101.0h0M174.6 101.5h0M176.6 102.0h0M178.6 102.5h0M180.8 102.9h0M183.0 103.4h0M185.3 103.8h0M230.9 106.1h0M167.7 96.5h0M169.2 97.1h0M170.9 97.6h0M172.6 98.2h0M174.5 98.7h0M176.4 99.2h0M178.5 99.7h0M228.0 103.4h0M230.8 103.3h0M233.6 103.2h0M236.3 103.0h0M239.0 102.8h0M241.7 102.6h0M244.3 102.3h0M164.7 92.3h0M168.8 94.0h0M170.4 94.6h0M172.1 95.1h0M173.9 95.7h0M175.7 96.2h0M177.7 96.7h0M226.6 100.7h0M229.4 100.6h0M232.1 100.5h0M234.8 100.3h0M237.6 100.1h0M240.2 99.9h0M242.8 99.7h0M245.4 99.4h0M164.1 88.9h0M222.1 97.9h0M224.9 97.9h0M227.7 97.8h0M230.5 97.7h0M233.3 97.6h0M236.0 97.4h0M238.7 97.2h0M241.4 97.0h0M244.0 96.7h0M246.6 96.5h0M249.1 96.2h0M163.4 85.4h0M164.4 86.1h0M165.5 86.7h0M222.0 95.1h0M224.8 95.1h0M227.6 95.0h0M230.3 94.9h0M233.1 94.8h0M235.8 94.6h0M238.5 94.4h0M241.2 94.2h0M243.8 93.9h0M246.3 93.7h0M248.8 93.3h0M251.3 93.0h0M164.2 82.8h0M223.1 92.3h0M225.9 92.3h0M228.7 92.2h0M231.5 92.1h0M234.2 91.9h0M236.9 91.7h0M239.6 91.5h0M242.2 91.3h0M244.8 91.0h0M247.4 90.7h0M249.8 90.4h0M252.2 90.0h0M165.0 80.1h0M169.8 82.6h0M171.3 83.1h0M224.2 89.5h0M227.0 89.4h0M229.8 89.3h0M232.6 89.2h0M235.3 89.0h0M238.0 88.8h0M240.7 88.6h0M243.3 88.3h0M245.8 88.1h0M248.3 87.7h0M250.7 87.4h0M253.1 87.0h0M255.4 86.6h0M168.1 78.7h0M169.4 79.3h0M222.5 86.7h0M225.3 86.7h0M228.1 86.6h0M230.9 86.5h0M233.6 86.3h0M236.3 86.2h0M239.0 85.9h0M241.6 85.7h0M244.2 85.4h0M246.7 85.1h0M249.2 84.8h0M251.6 84.4h0M253.9 84.0h0M256.1 83.6h0M224.9 83.9h0M227.7 83.8h0M230.5 83.7h0M233.3 83.6h0M236.0 83.4h0M238.7 83.2h0M241.3 82.9h0M243.9 82.7h0M246.4 82.4h0M248.9 82.0h0M251.2 81.7h0M253.5 81.3h0M255.8 80.8h0M257.9 80.4h0M171.1 73.9h0M227.3 81.1h0M230.1 81.0h0M232.9 80.8h0M235.6 80.7h0M238.3 80.5h0M240.9 80.2h0M243.5 79.9h0M246.0 79.6h0M248.5 79.3h0M250.9 78.9h0M253.1 78.5h0M255.3 78.1h0M257.5 77.6h0M259.5 77.2h0M169.4 69.7h0M170.3 70.4h0M171.5 71.0h0M229.7 78.3h0M232.4 78.1h0M235.2 78.0h0M237.9 77.8h0M240.5 77.5h0M243.1 77.2h0M245.6 76.9h0M248.0 76.6h0M250.4 76.2h0M252.7 75.8h0M254.9 75.4h0M257.0 74.9h0M258.9 74.4h0M260.8 73.9h0M170.1 66.8h0M171.0 67.4h0M172.0 68.1h0M173.2 68.7h0M229.2 75.6h0M232.0 75.5h0M234.7 75.3h0M237.4 75.1h0M240.0 74.8h0M242.6 74.6h0M245.1 74.3h0M261.9 70.7h0M171.8 64.6h0M172.7 65.2h0M173.8 65.9h0M175.0 66.5h0M176.3 67.1h0M236.9 72.5h0M239.5 72.2h0M242.1 71.9h0M261.1 68.0h0M173.9 62.6h0M174.9 63.2h0M176.0 63.9h0M177.3 64.5h0M178.7 65.1h0M229.6 70.4h0M232.4 70.2h0M252.0 67.7h0M254.1 67.2h0M256.1 66.7h0M257.9 66.2h0M259.6 65.7h0M261.2 65.1h0M175.2 60.0h0M176.1 60.7h0M177.1 61.3h0M178.3 61.9h0M179.7 62.5h0M181.2 63.1h0M227.7 67.9h0M230.4 67.8h0M233.2 67.6h0M241.0 66.8h0M245.9 66.2h0M250.3 65.4h0M254.4 64.4h0M256.3 63.9h0M258.0 63.4h0M259.6 62.8h0M261.0 62.2h0M262.3 61.6h0M177.4 58.2h0M178.4 58.8h0M179.5 59.4h0M180.8 60.0h0M182.3 60.6h0M183.9 61.2h0M228.5 65.4h0M231.2 65.2h0M233.9 65.0h0M236.6 64.8h0M241.6 64.2h0M246.4 63.5h0M248.6 63.1h0M250.7 62.6h0M259.3 60.0h0M260.6 59.4h0M179.0 55.9h0M180.0 56.6h0M181.1 57.2h0M182.4 57.8h0M183.9 58.4h0M185.5 59.0h0M187.3 59.5h0M191.2 60.5h0M233.3 62.6h0M236.0 62.4h0M238.5 62.1h0M241.0 61.8h0M243.5 61.5h0M245.8 61.1h0M248.0 60.6h0M250.1 60.2h0M252.0 59.7h0M253.8 59.2h0M257.0 58.1h0M258.4 57.5h0M259.6 56.8h0M181.5 54.3h0M182.5 54.9h0M183.7 55.5h0M185.1 56.1h0M186.7 56.6h0M190.2 57.7h0M194.3 58.6h0M231.3 60.4h0M234.0 60.2h0M236.6 59.9h0M239.1 59.7h0M241.5 59.3h0M243.9 58.9h0M246.1 58.5h0M248.2 58.1h0M250.2 57.6h0M252.0 57.1h0M253.7 56.5h0M255.2 56.0h0M256.5 55.4h0M257.7 54.8h0M183.3 52.2h0M184.3 52.8h0M185.5 53.4h0M186.9 54.0h0M188.4 54.6h0M190.1 55.1h0M192.0 55.6h0M194.0 56.1h0M196.2 56.5h0M230.7 58.2h0M235.9 57.7h0M238.4 57.4h0M240.9 57.0h0M243.2 56.7h0M245.4 56.2h0M247.4 55.8h0M249.3 55.3h0M251.1 54.7h0M252.7 54.2h0M254.1 53.6h0M255.4 53.0h0M185.2 50.2h0M186.1 50.8h0M188.7 52.0h0M190.2 52.6h0M191.9 53.1h0M193.8 53.6h0M195.8 54.1h0M227.2 56.1h0M230.0 56.0h0M237.7 55.2h0M240.1 54.9h0M242.4 54.5h0M244.6 54.0h0M246.6 53.5h0M248.4 53.0h0M250.1 52.5h0M251.6 51.9h0M252.9 51.3h0M254.1 50.7h0M192.1 50.7h0M193.8 51.3h0M195.7 51.8h0M243.7 51.9h0M245.7 51.4h0M247.4 50.9h0M249.0 50.3h0M250.4 49.7h0M251.6 49.1h0M192.9 48.5h0M194.5 49.1h0M196.3 49.6h0M237.5 50.9h0M241.9 50.1h0M243.9 49.6h0M245.7 49.0h0M247.2 48.5h0M248.6 47.9h0M249.8 47.2h0M194.9 46.8h0M204.8 49.2h0M207.2 49.5h0M231.7 49.6h0M234.3 49.3h0M236.6 49.0h0M238.9 48.6h0M241.0 48.1h0M242.8 47.6h0M244.5 47.1h0M245.9 46.5h0M247.2 45.9h0M199.0 45.9h0M205.3 47.3h0M207.7 47.7h0M218.6 48.4h0M234.7 47.3h0M239.1 46.5h0M241.0 45.9h0M242.6 45.4h0M244.0 44.8h0M201.1 44.4h0M203.0 44.9h0M207.4 45.8h0M209.9 46.1h0M212.5 46.3h0M233.8 45.6h0M236.0 45.2h0M238.0 44.7h0M239.8 44.2h0M242.5 43.0h0M202.0 42.7h0M210.4 44.4h0M213.0 44.7h0M215.7 44.9h0M234.0 43.7h0M236.1 43.3h0M203.2 41.0h0M208.6 42.5h0M211.0 42.9h0M213.5 43.2h0M216.2 43.3h0M211.6 41.4h0M214.1 41.7h0M216.8 41.9h0M210.1 39.7h0M212.3 40.1h0M214.7 40.4h0M217.4 40.6h0M213.0 38.8h0M215.3 39.2h0M217.9 39.4h0" />
+        </g>
+        <circle cx="220" cy="96" r="62" fill="url(#rim)" />
+        <!-- the near side, in front; on it the craft that stopped answering -->
+        <g transform="rotate(-16 220 96)">
+          <path class="orbit front" d="M116 96a104 24 0 0 0 208 0" />
+          <circle class="ping" cx="299.7" cy="111.4" r="4.5" />
+          <circle class="ping late" cx="299.7" cy="111.4" r="4.5" />
+          <circle class="ring" cx="299.7" cy="111.4" r="4.5" />
+          <circle class="craft" cx="299.7" cy="111.4" r="2" />
+        </g>
+      </svg>
+
+      <section class="panel in" aria-labelledby="title">
+        <p class="eyebrow">Signal lost</p>
+        <h1 id="title">Page not found</h1>
+        <p class="lead">There's nothing at this address. The link may be mistyped or out of date, or the page has moved. The fleet dashboard itself is running as usual.</p>
+
+        <dl class="readout">
+          <div class="row" id="asked" hidden>
+            <dt>Address</dt>
+            <dd id="path"></dd>
+          </div>
+          <div class="row">
+            <dt>Status</dt>
+            <dd class="warn">404 · Not found</dd>
+          </div>
+        </dl>
+
+        <a class="home" href="/">
+          Back to the dashboard
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </section>
+    </main>
+
+    <p class="note">Axion Fleet Operations · demo console</p>
+
+    <script>
+      // The address that was asked for, so it is clear what didn't match
+      // (only over http: opened as a file or a data: preview, the "path" is not an address)
+      if (/^https?:$/.test(location.protocol)) {
+        var path = location.pathname + location.search
+        try { path = decodeURI(path) } catch (e) {}
+        document.getElementById('path').textContent = path
+        document.getElementById('path').title = path
+        document.getElementById('asked').hidden = false
+      }
+    </script>
+  </body>
+</html>

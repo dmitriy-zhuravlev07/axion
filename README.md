@@ -94,6 +94,8 @@ npm run dev        # http://localhost:5180
 
 `dist/` is a plain static folder with relative asset paths (`base: './'`), so it can be served from any static host or sub-folder: GitHub Pages, Netlify, Vercel or Cloudflare Pages. Once the site has an address, make the `og:image` URL in `index.html` absolute and add `og:url`, so link previews work everywhere.
 
+The live demo runs on Cloudflare Workers static assets: `wrangler.jsonc` points it at `dist/` and answers unknown addresses with `404.html` and a real 404 status. That page is self-contained (inline styles, root-relative links), because the host serves it at any depth. GitHub Pages, Netlify and Cloudflare Pages pick up a root `404.html` on their own, and `npm run dev` / `npm run preview` answer unknown addresses the same way.
+
 ### Keyboard shortcuts
 
 | Key | Action |
@@ -112,8 +114,9 @@ npm run dev        # http://localhost:5180
 ```text
 axion/
 ├── index.html              # app shell, meta tags and the boot screen shown before any script runs
-├── public/                 # favicons and the Open Graph image, served as-is
+├── public/                 # favicons, the Open Graph image and the 404 page, served as-is
 ├── docs/screenshots/       # images for this README
+├── wrangler.jsonc          # Cloudflare Workers deploy settings: static assets and the 404 page
 └── src/
     ├── main.tsx            # entry: fonts, global styles, reduced-motion setup
     ├── App.tsx             # layout per tab, entrance and screen transitions, globe ↔ map

@@ -1,0 +1,12 @@
+// Cloudflare Workers deploy settings (static assets only, no Worker script).
+{
+  "name": "axion",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get dist/404.html with a real 404 status, instead of the app's
+    // index.html with 200 (the single-page fallback the host picked by default), which
+    // also left deep paths like /a/b/c stuck on the boot screen.
+    "not_found_handling": "404-page"
+  }
+}
