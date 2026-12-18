@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "Axion: a working operations dashboard for a fictional satellite fleet (React, TypeScript, Three.js, SGP4).",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },

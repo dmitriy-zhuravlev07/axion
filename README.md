@@ -14,7 +14,7 @@
 ![GSAP](https://img.shields.io/badge/GSAP-3-0AE448?style=flat-square&logo=greensock&logoColor=black)
 ![Zustand](https://img.shields.io/badge/Zustand-5-443E38?style=flat-square)
 ![satellite.js](https://img.shields.io/badge/satellite.js-SGP4-0B3D91?style=flat-square)
-![License: MIT](https://img.shields.io/badge/code-MIT-ddf5e8?style=flat-square)
+[![All rights reserved](https://img.shields.io/badge/copyright-All%20rights%20reserved-ddf5e8?style=flat-square)](LICENSE)
 
 ![Axion Overview: the fleet list, a dotted 3D Earth with orbits and the selected spacecraft's card, under a thermal-drift alert](docs/screenshots/overview.webp)
 
@@ -157,10 +157,8 @@ axion/
 
 Current evergreen browsers (Chrome, Edge, Firefox and Safari, latest two versions) on desktop and mobile, with WebGL 2 for the globe. Layouts are tuned from 360 px phones in both orientations, through tablets and 1024 × 768 laptops, up to 1440p and 5K monitors.
 
-## License
+## Copyright
 
-The **source code** is released under the [MIT License](LICENSE).
-
-The **Axion name, logo, copy and visual assets** (spacecraft renders in `src/assets/`, images in `public/` and `docs/`) were made for this project and are **not** covered by the MIT License. All rights are reserved; please do not reuse them in your own projects.
+[All rights reserved](LICENSE) for the **Axion source code, name, logo, copy and visual assets** (spacecraft renders in `src/assets/`, images in `public/` and `docs/`).
 
 Third-party material keeps its own license: Geist fonts (SIL Open Font License 1.1), world-atlas land data (Natural Earth, public domain) and the npm dependencies listed in `package.json`.
