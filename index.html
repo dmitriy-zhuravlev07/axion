@@ -13,13 +13,16 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Link previews. Most scrapers need absolute URLs: once the site has its address, put it in
-         front of og-image.jpg (e.g. https://example.com/axion/og-image.jpg) and fill og:url. -->
+    <link rel="canonical" href="https://axion.dzlabs.workers.dev/" />
+
+    <!-- Link previews. Most scrapers need absolute URLs, so the site's address is spelled out here:
+         on a move to another domain, change it in canonical, og:url and og:image. -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://axion.dzlabs.workers.dev/" />
     <meta property="og:site_name" content="Axion" />
     <meta property="og:title" content="Axion — Fleet Operations" />
     <meta property="og:description" content="A working operations dashboard for a fictional satellite fleet: live orbits, coverage, telemetry and commanding." />
-    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image" content="https://axion.dzlabs.workers.dev/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Axion dashboard: a dotted Earth with satellite orbits between the fleet list and the selected spacecraft's card" />

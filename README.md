@@ -77,7 +77,7 @@ There is no back end, no analytics and no cookies. The site makes no network req
 **Requirements:** Node.js `20.19+` or `22.12+` (required by Vite 8).
 
 ```bash
-git clone https://github.com/<your-user>/axion.git
+git clone https://github.com/dmitriy-zhuravlev07/axion.git
 cd axion
 npm install
 npm run dev        # http://localhost:5180
@@ -92,7 +92,7 @@ npm run dev        # http://localhost:5180
 
 ### Deployment
 
-`dist/` is a plain static folder with relative asset paths (`base: './'`), so it can be served from any static host or sub-folder: GitHub Pages, Netlify, Vercel or Cloudflare Pages. Once the site has an address, make the `og:image` URL in `index.html` absolute and add `og:url`, so link previews work everywhere.
+`dist/` is a plain static folder with relative asset paths (`base: './'`), so it can be served from any static host or sub-folder: GitHub Pages, Netlify, Vercel or Cloudflare Pages. Link previews need absolute URLs, so when deploying to another address, change it in the `canonical`, `og:url` and `og:image` tags in `index.html`.
 
 The live demo runs on Cloudflare Workers static assets: `wrangler.jsonc` points it at `dist/` and answers unknown addresses with `404.html` and a real 404 status. That page is self-contained (inline styles, root-relative links), because the host serves it at any depth. GitHub Pages, Netlify and Cloudflare Pages pick up a root `404.html` on their own, and `npm run dev` / `npm run preview` answer unknown addresses the same way.
 
