@@ -35,11 +35,15 @@
   font-size: 13px;
   color: #0c0e11;
   background: var(--accent);
+  --press: #b9d3c6;
+  --press-rim: transparent;
   box-shadow: 0 10px 30px -10px rgba(var(--accent-rgb), 0.5);
-  transition: filter 0.2s var(--ease);
+  transition: filter 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-.again:hover {
-  filter: brightness(1.06);
+@media (hover: hover) {
+  .again:hover {
+    filter: brightness(1.06);
+  }
 }
 .note {
   position: absolute;

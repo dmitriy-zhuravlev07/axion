@@ -61,9 +61,11 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.cmd:hover {
-  color: var(--text);
-  background: var(--surface-2);
+@media (hover: hover) {
+  .cmd:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
 }
 /* Picked: the selection treatment used for spacecraft rows */
 .cmd[aria-pressed='true'] {
@@ -154,11 +156,13 @@
     inset 0 1px 0 rgba(var(--accent-rgb), 0.42),
     inset 0 0 0 1px rgba(var(--accent-rgb), 0.18),
     0 12px 26px -14px rgba(var(--accent-rgb), 0.55);
-  transition: filter 0.2s var(--ease);
+  transition: filter 0.2s var(--ease), background-color 0.2s var(--ease);
   overflow: hidden;
 }
-.primary:hover:not(:disabled) {
-  filter: brightness(1.15);
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    filter: brightness(1.15);
+  }
 }
 .primary:disabled {
   cursor: default;
@@ -299,9 +303,11 @@
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.24);
   transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
-.result:hover {
-  background: rgba(var(--accent-rgb), 0.12);
-  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.4);
+@media (hover: hover) {
+  .result:hover {
+    background: rgba(var(--accent-rgb), 0.12);
+    box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.4);
+  }
 }
 
 .cancel {
@@ -313,9 +319,11 @@
   color: var(--text-3);
   transition: color 0.2s var(--ease), background 0.2s var(--ease);
 }
-button.cancel:hover {
-  color: var(--text);
-  background: var(--surface-3);
+@media (hover: hover) {
+  button.cancel:hover {
+    color: var(--text);
+    background: var(--surface-3);
+  }
 }
 
 /* History: a log of the last day, grouped by the pass that carried each command */
@@ -413,9 +421,11 @@ button.cancel:hover {
   box-shadow: inset 0 0 0 1px var(--line-strong);
   transition: color 0.2s var(--ease), background 0.2s var(--ease);
 }
-.skip:hover {
-  color: var(--text);
-  background: var(--surface-3);
+@media (hover: hover) {
+  .skip:hover {
+    color: var(--text);
+    background: var(--surface-3);
+  }
 }
 
 /*

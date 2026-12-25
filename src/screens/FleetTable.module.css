@@ -13,9 +13,11 @@
   color: var(--text-2);
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
-.filter:hover {
-  color: var(--text);
-  background: var(--surface-2);
+@media (hover: hover) {
+  .filter:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
 }
 .filter[aria-pressed='true'] {
   color: var(--text);
@@ -59,9 +61,13 @@
   align-items: center;
   gap: 4px;
   color: inherit;
-  transition: color 0.2s var(--ease);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-.sort:hover,
+@media (hover: hover) {
+  .sort:hover {
+    color: var(--text);
+  }
+}
 .sort[aria-pressed='true'] {
   color: var(--text);
 }
@@ -71,6 +77,9 @@
 
 .item {
   position: relative;
+  /* a large surface: the same light, spread thinner */
+  --press: rgba(var(--accent-rgb), 0.07);
+  --press-rim: rgba(var(--accent-rgb), 0.22);
   height: 46px;
   border-radius: 11px;
   font-size: 13px;
@@ -85,8 +94,10 @@
   height: 1px;
   background: rgba(255, 255, 255, 0.04);
 }
-.item:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .item:hover {
+    background: var(--surface-2);
+  }
 }
 /* Selected row: same treatment as in the list, so the selection reads the same everywhere */
 .item[aria-current='true'] {

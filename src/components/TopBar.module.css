@@ -58,10 +58,12 @@
   padding: 0 10px 0 14px;
   border-radius: 14px;
   color: var(--text-2);
-  transition: color 0.2s var(--ease);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-.search:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .search:hover {
+    color: var(--text);
+  }
 }
 .kbd {
   white-space: nowrap;
@@ -91,7 +93,12 @@
   color: var(--text-2);
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
-.iconBtn:hover,
+@media (hover: hover) {
+  .iconBtn:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+}
 .iconBtn[data-open] {
   background: var(--surface-3);
   color: var(--text);

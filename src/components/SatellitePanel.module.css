@@ -214,11 +214,13 @@
   height: 38px;
   border-radius: 11px;
   font-size: 13px;
-  transition: filter 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  transition: filter 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-.secondary:hover,
-.primary:hover {
-  filter: brightness(1.15);
+@media (hover: hover) {
+  .secondary:hover,
+  .primary:hover {
+    filter: brightness(1.15);
+  }
 }
 /* Lit glass key: highlight along the top edge, light falling off downwards */
 .secondary {

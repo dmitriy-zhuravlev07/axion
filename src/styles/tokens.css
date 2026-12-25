@@ -27,6 +27,10 @@
   --accent-rgb: 221, 245, 232;
   --warn-rgb: 240, 163, 94;
 
+  /* Pressed controls: a wash of light and a lit rim. A component retints them by redefining both */
+  --press: rgba(var(--accent-rgb), 0.14);
+  --press-rim: rgba(var(--accent-rgb), 0.28);
+
   /* Shape */
   --r-lg: 20px;
   --r-md: 12px;

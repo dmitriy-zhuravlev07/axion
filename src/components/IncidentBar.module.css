@@ -299,21 +299,27 @@
   font-size: 12px;
   font-weight: 500;
   color: #ffd3a8;
+  --press: rgba(var(--warn-rgb), 0.26);
+  --press-rim: rgba(var(--warn-rgb), 0.5);
   background: linear-gradient(180deg, rgba(var(--warn-rgb), 0.34), rgba(var(--warn-rgb), 0.13));
   box-shadow:
     inset 0 1px 0 rgba(255, 214, 170, 0.22),
     inset 0 0 0 1px rgba(var(--warn-rgb), 0.32);
-  transition: filter 0.2s var(--ease);
+  transition: filter 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .live .action {
+  --press: rgba(var(--accent-rgb), 0.2);
+  --press-rim: rgba(var(--accent-rgb), 0.45);
   color: #d8fbec;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.09));
   box-shadow:
     inset 0 1px 0 rgba(220, 255, 240, 0.2),
     inset 0 0 0 1px rgba(var(--accent-rgb), 0.3);
 }
-.action:hover {
-  filter: brightness(1.18);
+@media (hover: hover) {
+  .action:hover {
+    filter: brightness(1.18);
+  }
 }
 .ghost {
   display: inline-flex;
@@ -332,9 +338,11 @@
   padding: 0;
   justify-content: center;
 }
-.ghost:hover {
-  color: var(--text);
-  background: var(--surface-3);
+@media (hover: hover) {
+  .ghost:hover {
+    color: var(--text);
+    background: var(--surface-3);
+  }
 }
 .close {
   flex-shrink: 0;
@@ -346,9 +354,11 @@
   color: var(--text-3);
   transition: color 0.2s var(--ease), background 0.2s var(--ease);
 }
-.close:hover {
-  color: var(--text);
-  background: var(--surface-3);
+@media (hover: hover) {
+  .close:hover {
+    color: var(--text);
+    background: var(--surface-3);
+  }
 }
 
 /* Phones, and laptops whose centre column is too narrow for one line: the floating bar

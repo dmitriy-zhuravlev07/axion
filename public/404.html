@@ -158,9 +158,11 @@
         color: #0c0e11;
         background: var(--accent);
         box-shadow: 0 10px 30px -10px rgba(var(--accent-rgb), 0.5);
-        transition: filter 0.2s var(--ease);
+        transition: filter 0.2s var(--ease), background-color 0.2s var(--ease);
       }
-      .home:hover { filter: brightness(1.06); }
+      @media (hover: hover) { .home:hover { filter: brightness(1.06); } }
+      .home:active { scale: 0.985; background-color: #b9d3c6; transition-duration: 0s; }
+      .brand:active { color: var(--accent); }
       .home svg { flex: none; }
 
       .note { margin: 0; font-size: 11px; color: var(--text-3); text-align: center; }
@@ -182,7 +184,8 @@
       }
     </style>
   </head>
-  <body>
+  <!-- the empty touch handler lets iOS Safari apply :active -->
+  <body ontouchstart="">
     <div class="stars" aria-hidden="true"></div>
 
     <header>

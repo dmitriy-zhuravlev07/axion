@@ -47,9 +47,11 @@
     background 0.2s var(--ease),
     border-color 0.2s var(--ease);
 }
-.action:hover {
-  background: var(--surface-3);
-  border-color: rgba(255, 255, 255, 0.2);
+@media (hover: hover) {
+  .action:hover {
+    background: var(--surface-3);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
 }
 
 @keyframes empty-in {

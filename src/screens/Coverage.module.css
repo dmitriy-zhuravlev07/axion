@@ -81,8 +81,10 @@
   border-radius: 7px;
   transition: background 0.2s var(--ease);
 }
-.row:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .row:hover {
+    background: var(--surface-2);
+  }
 }
 .selected {
   background:
@@ -102,6 +104,12 @@
 .selected .craft {
   color: var(--text);
 }
+/* on phones the name covers the bars scrolling under it, so only its text lights up */
+.row > .craft:active {
+  --press: transparent;
+  --press-rim: transparent;
+  color: var(--accent);
+}
 .track {
   position: relative;
   height: 100%;
@@ -116,6 +124,7 @@
   min-width: 3px;
   border-radius: 2px;
   background: rgba(232, 236, 239, var(--q, 0.5));
+  --press: var(--accent);
   transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 /* a wider invisible hit area: short passes are easy to point at */

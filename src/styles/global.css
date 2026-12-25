@@ -11,6 +11,11 @@ body,
   margin: 0;
 }
 
+/* no browser tint on touch: controls answer with their own pressed state below */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -42,11 +47,21 @@ button {
   border: 0;
   padding: 0;
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-/* press feedback: the individual scale property composes with any GSAP transform */
-:where(button):active:not(:disabled) {
+/*
+ * Pressed: the key lights up at once and fades back with its own background transition.
+ * Only background-color changes, so gradients and rims drawn by a component stay in place;
+ * the individual scale property composes with any GSAP transform.
+ */
+html button:active:not(:disabled) {
   scale: 0.985;
+  background-color: var(--press);
+  outline: 1px solid var(--press-rim);
+  outline-offset: -1px;
+  transition-duration: 0s;
 }
 
 button:focus-visible {

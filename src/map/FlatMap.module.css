@@ -45,9 +45,11 @@
   color: var(--text-2);
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
-.controls button:hover {
-  color: var(--text);
-  background: var(--surface-3);
+@media (hover: hover) {
+  .controls button:hover {
+    color: var(--text);
+    background: var(--surface-3);
+  }
 }
 .sep {
   width: 16px;

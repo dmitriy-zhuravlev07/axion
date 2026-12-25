@@ -70,9 +70,11 @@
   color: var(--text-2);
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
-.filter:hover {
-  color: var(--text);
-  background: var(--surface-2);
+@media (hover: hover) {
+  .filter:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
 }
 .filter[aria-pressed='true'] {
   color: var(--text);
@@ -106,8 +108,10 @@
   text-align: left;
   transition: background 0.2s var(--ease);
 }
-.row:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .row:hover {
+    background: var(--surface-2);
+  }
 }
 .row[aria-current='true'] {
   background:

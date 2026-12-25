@@ -114,7 +114,11 @@
   height: 60px;
   touch-action: none;
   cursor: grab;
-  transition: height 0.4s var(--ease);
+  transition: height 0.4s var(--ease), background-color 0.2s var(--ease);
+}
+.grip:active {
+  background-color: rgba(var(--accent-rgb), 0.08);
+  transition-duration: 0.4s, 0s;
 }
 .sheet[data-open] .grip {
   height: 22px;
@@ -128,6 +132,10 @@
   margin-left: -18px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.18);
+  transition: background 0.2s var(--ease);
+}
+.grip:active .handle {
+  background: rgba(var(--accent-rgb), 0.7);
 }
 
 .peek {
